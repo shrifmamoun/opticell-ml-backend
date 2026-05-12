@@ -1,0 +1,124 @@
+{
+  "pipeline_name": "OptiCell Predictive Maintenance",
+  "pipeline_version": "1.0.0",
+  "created_at": "2026-05-10T18:15:40.983131",
+  "environment": {
+    "python_version": "3.11.9",
+    "sklearn_version": "1.8.0",
+    "numpy_version": "1.26.4",
+    "pandas_version": "3.0.1"
+  },
+  "models": {
+    "classifier": {
+      "type": "RandomForestClassifier",
+      "file": "opticell_clf_model.pkl",
+      "md5": "0087a82429d66cfd5213f12b289d7e32",
+      "size_mb": 4.006,
+      "params": {
+        "bootstrap": "True",
+        "ccp_alpha": "0.0",
+        "class_weight": "None",
+        "criterion": "gini",
+        "max_depth": "10",
+        "max_features": "sqrt",
+        "max_leaf_nodes": "None",
+        "max_samples": "None",
+        "min_impurity_decrease": "0.0",
+        "min_samples_leaf": "1",
+        "min_samples_split": "2",
+        "min_weight_fraction_leaf": "0.0",
+        "monotonic_cst": "None",
+        "n_estimators": "100",
+        "n_jobs": "-1",
+        "oob_score": "False",
+        "random_state": "42",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "target": "label",
+      "classes": [
+        "critical",
+        "normal",
+        "warning"
+      ],
+      "class_map": {
+        "critical": 0,
+        "normal": 1,
+        "warning": 2
+      },
+      "test_metrics": {
+        "accuracy": 0.9997331020217521
+      }
+    },
+    "regressor": {
+      "type": "RandomForestRegressor",
+      "file": "opticell_reg_model.pkl",
+      "md5": "fb421833e0701096fc1e61cc6a11afb0",
+      "size_mb": 62.302,
+      "params": {
+        "bootstrap": "True",
+        "ccp_alpha": "0.0",
+        "criterion": "squared_error",
+        "max_depth": "20",
+        "max_features": "sqrt",
+        "max_leaf_nodes": "None",
+        "max_samples": "None",
+        "min_impurity_decrease": "0.0",
+        "min_samples_leaf": "1",
+        "min_samples_split": "10",
+        "min_weight_fraction_leaf": "0.0",
+        "monotonic_cst": "None",
+        "n_estimators": "300",
+        "n_jobs": "-1",
+        "oob_score": "False",
+        "random_state": "42",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "target": "RUL",
+      "rul_range": [
+        0,
+        50
+      ],
+      "test_metrics": {
+        "mae": 1.2198132663293302,
+        "rmse": 2.041653310142651,
+        "r2": 0.32684849774138436
+      }
+    }
+  },
+  "preprocessing": {
+    "scaler_file": "opticell_scaler.pkl",
+    "encoder_file": "opticell_label_encoder.pkl",
+    "feature_columns": [
+      "temperature",
+      "humidity",
+      "gas_quality",
+      "temperature_roll_mean5",
+      "humidity_roll_mean5",
+      "gas_quality_roll_mean5",
+      "temperature_roll_std5",
+      "humidity_roll_std5",
+      "gas_quality_roll_std5",
+      "temperature_diff1",
+      "humidity_diff1",
+      "gas_quality_diff1"
+    ],
+    "raw_input_columns": [
+      "temperature",
+      "humidity",
+      "gas_quality"
+    ],
+    "dropped_columns": [
+      "pressure"
+    ],
+    "rolling_window": 5,
+    "max_rul": 50
+  },
+  "artefact_checksums": {
+    "clf_model": "0087a82429d66cfd5213f12b289d7e32",
+    "reg_model": "fb421833e0701096fc1e61cc6a11afb0",
+    "scaler": "0e9ba6c738a916a4bad5477a00e797cd",
+    "label_encoder": "e81471cbc89838b6fb4f73bd2127c4c0"
+  }
+}
